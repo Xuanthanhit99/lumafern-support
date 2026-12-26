@@ -1,0 +1,35 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đố mắt tìm màu khác biệt • Chơi thử miễn phí</title>
+<link rel="canonical" href="https://xuanthanhit99.github.io/lumafern-support/thu-ngay.html"><meta property="og:url" content="https://xuanthanhit99.github.io/lumafern-support/thu-ngay.html"><meta property="og:title" content="Bạn tìm được ô khác màu sau mấy lần chọn?">
+<meta name="description" content="Tìm ô khác màu trong ba vòng chơi ngay trên web. Thử Color Kingdom, khám phá game iPhone, luyện viết tiếng Anh và chọn lời mời cưới.">
+<style>
+body{margin:0 auto;padding:24px 16px 70px;max-width:680px;background:#fff9ee;color:#163339;font:17px/1.55 system-ui}h1,h2{line-height:1.15;letter-spacing:-.035em}h1{font-size:clamp(32px,7vw,52px);margin:14px 0}section{padding:22px 0;border-top:1px solid #cccbc2;margin-top:24px}a{display:block;color:#00675b;padding:10px 0;text-underline-offset:4px}button{cursor:pointer;background:#143e41;color:white;border:0;border-radius:14px;font:inherit;padding:12px;margin:3px}#board{display:grid;grid-template-columns:repeat(4,1fr);max-width:360px;margin:18px auto}#board button{aspect-ratio:1;box-shadow:inset 0 -5px #0001}output{display:block;margin:12px 0;font-weight:600}small{letter-spacing:.12em}button:focus-visible{outline:3px solid black}details{padding:10px 0}summary{cursor:pointer}
+</style><main><small>DAUVIET STUDIO / 01</small><h1>Tìm ô khác màu</h1>Chọn ô sáng hơn trong mỗi vòng. Thử vượt qua cả ba vòng chỉ với ba lần chọn.
+<div id="board"></div><output id="score" aria-live="polite"></output><button id="reset">Chơi lại</button><button id="share">Chia sẻ thử thách</button><output id="notice"></output>
+<a href="https://xuanthanhit99.github.io/color-kingdom-site/vi/?utm_source=dauviet&amp;utm_medium=referral&amp;utm_campaign=thu_ngay#play">Chơi thử Color Kingdom trên web →</a>
+<section><h2>Chọn game cho iPhone</h2><a href="https://apps.apple.com/vn/app/id6846645442?l=vi">Color Kingdom trên iPhone ↗</a><a href="https://apps.apple.com/vn/app/id6846157687?l=vi">Đảo Cờ trên iPhone ↗</a><a href="https://apps.apple.com/vn/app/id6846167524?l=vi">Hải Đăng Cuối trên iPhone ↗</a><a href="https://apps.apple.com/vn/app/id6845639915?l=vi">Lanterns of Lumafern trên iPhone ↗</a></section>
+<section><small>02 / BEACONVIE</small><h2>Bạn sẽ viết câu nào?</h2><p>“Mình rất thích bộ phim này.”</p><button id="a">I very like this movie.</button><button id="b">I really like this movie.</button><output id="reply"></output><a href="https://beaconvie.com/?utm_source=dauviet&amp;utm_medium=referral&amp;utm_campaign=thu_ngay#try-writing">Tự viết một câu với BeaconVie →</a><a href="https://apps.apple.com/vn/app/id6843825040?l=vi">BeaconVie trên iPhone ↗</a></section>
+<section><small>03 / CHẠM WEDDING</small><h2>Chọn lời mời cưới</h2><details><summary>Gửi bạn thân</summary>Ngày tụi mình về chung một nhà, nhất định phải có bạn ở đó. Đến ăn cưới và chụp thật nhiều ảnh cùng tụi mình nhé!</details><details><summary>Gửi đồng nghiệp</summary>Chúng mình thân mời anh chị đến chung vui trong ngày cưới. Mong được gặp anh chị bên bàn tiệc để cùng nâng ly mừng ngày đặc biệt này.</details><a href="https://chamwedding.vn/mau-thiep/v51-rose-garden?utm_source=dauviet&amp;utm_medium=referral&amp;utm_campaign=thu_ngay">Xem mẫu thiệp Rose Garden →</a><a href="https://apps.apple.com/vn/app/id6829423410?l=vi">CHẠM Wedding trên iPhone ↗</a></section>
+<section><h2>Một câu hỏi cho tối nay</h2>Nếu được quay lại một nơi từng đi cùng gia đình, bạn muốn đến đâu và muốn làm lại điều gì?<a href="https://tuvitarot.vn/discover/tarot?utm_source=dauviet&amp;utm_medium=referral&amp;utm_campaign=thu_ngay">Khám phá Tarot cùng Mệnh Vi →</a></section></main>
+<script>
+const el=id=>document.getElementById(id)
+let round,tries
+function draw(){
+ const board=el('board'),target=Math.floor(Math.random()*16)
+ board.replaceChildren()
+ el('score').textContent=round===3?'Hoàn thành sau '+tries+' lần chọn!':'Vòng '+(round+1)+'/3 · '+tries+' lần chọn'
+ if(round===3)return
+ for(let i=0;i<16;i++){
+ const tile=document.createElement('button')
+ tile.setAttribute('aria-label','Ô '+(i+1))
+ tile.style.background='hsl('+[165,262,12][round]+' 65% '+(42+(i===target?[24,15,9][round]:0))+'%)'
+ tile.onclick=()=>{tries++;if(i===target){round++;draw()}else el('score').textContent='Thử ô khác nhé · '+tries+' lần chọn'}
+ board.append(tile)
+ }
+}
+el('reset').onclick=()=>{round=tries=0;draw()}
+el('reset').click()
+el('share').onclick=async()=>{const url='https://xuanthanhit99.github.io/lumafern-support/thu-ngay.html';try{if(navigator.share)return await navigator.share({title:document.title,url});await navigator.clipboard.writeText(url);el('notice').textContent='Đã sao chép liên kết'}catch(e){if(e.name!=='AbortError')el('notice').textContent=url}}
+el('a').onclick=()=>el('reply').textContent='Very không bổ nghĩa trực tiếp cho động từ like. Thử dùng really nhé.'
+el('b').onclick=()=>el('reply').textContent='Đúng rồi! Bạn cũng có thể viết “I like this movie very much.”'
+</script></html>
