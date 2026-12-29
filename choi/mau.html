@@ -1,0 +1,30 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Color Kingdom · Trong lời giải này, màu nào được rót sang bình 4 đầu tiên?</title><meta name="description" content="Trong lời giải này, màu nào được rót sang bình 4 đầu tiên? Chọn đáp án rồi xem cách chơi trên iPhone.">
+<link rel="canonical" href="https://xuanthanhit99.github.io/lumafern-support/choi/mau.html"><meta property="og:image" content="https://xuanthanhit99.github.io/lumafern-support/choi/ColorKingdom.jpg"><meta property="og:title" content="Color Kingdom · Trong lời giải này, màu nào được rót sang bình 4 đầu tiên?">
+<style>
+body{background:#08162a;color:#fff9e9;font:17px/1.5 system-ui;margin:0}
+main{max-width:900px;margin:auto;padding:24px;display:grid;grid-template-columns:1fr 1.35fr;align-items:center;gap:36px}
+video{width:100%;border-radius:22px;max-height:85vh;background:#060d1c}
+h1{font-size:clamp(26px,4vw,42px);line-height:1.15;margin:14px 0 24px}
+strong,a{color:#73ffe1}button,.download{cursor:pointer;display:inline-block;padding:12px 17px;border:1px solid #64809a;border-radius:14px;color:white;background:#183354;font:inherit;margin:3px}
+button:hover,button[aria-pressed=true],.download{background:#ffda79;color:#08162a}
+.download{font-weight:bold;text-decoration:none;margin:16px 0}
+nav{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}
+@media(max-width:640px){main{display:flex;flex-direction:column;padding:16px;gap:12px}video{height:42vh}h1{font-size:24px;margin:8px auto}}
+</style><main><video controls playsinline preload="none" poster="ColorKingdom.jpg" src="ColorKingdom.mp4" aria-label="Cách chơi Color Kingdom"></video>
+<section><strong>Color Kingdom · Đoán trước khi xem</strong><h1>Trong lời giải này, màu nào được rót sang bình 4 đầu tiên?</h1><button type="button">Trắng</button><button type="button">Tím</button><button type="button">Xanh</button><div aria-live="polite" id="result"></div>
+<a class="download" href="https://apps.apple.com/vn/app/id6846645442?pt=129719928&amp;ct=dv_web_mau_quiz8&amp;mt=8">Tải Color Kingdom trên App Store ↗</a><br>
+<button id="share">Đố bạn bè</button><nav><a href="co.html">Đảo Cờ</a><a href="bien.html">Hải Đăng Cuối</a><a href="../thu-ngay.html">Thử ngay</a></nav></section></main>
+<script>
+const answers=document.querySelectorAll('section > button:not(#share)');
+answers.forEach((button,i)=>button.onclick=()=>{
+ answers.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ document.querySelector('#result').textContent=(i===0?'Đúng rồi! ':'Thử nhìn lại nhé. ')+'Rót trắng từ bình 1 sang bình 4 để lộ lớp xanh. Bước tiếp theo là đưa tím sang bình 5.';
+});
+document.querySelector('#share').onclick=async()=>{
+ try{
+ if(navigator.share)await navigator.share({title:document.title,text:'Trong lời giải này, màu nào được rót sang bình 4 đầu tiên?',url:location.href});
+ else{await navigator.clipboard.writeText(location.href);document.querySelector('#share').textContent='Đã chép link'}
+ }catch(e){if(e.name!=='AbortError')document.querySelector('#result').textContent=location.href}
+};
+</script></html>
