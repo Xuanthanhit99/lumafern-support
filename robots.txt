@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://xuanthanhit99.github.io/lumafern-support/sitemap.xml
+Sitemap: https://xuanthanhit99.github.io/lumafern-support/video-sitemap.xml
