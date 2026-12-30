@@ -14,7 +14,9 @@ else{
  let historyBoards=[first],selected=-1
  const url=new URL(location.href)
  const target=Number(url.searchParams.get('diem'))
- const from=url.searchParams.has('diem')?'ban':'web'
+ const from=studioSource(url)
+ const signal=studioTrial('mau',from)
+ get('app').addEventListener('click',()=>signal('store'))
  const app=new URL(get('app').href)
  app.searchParams.set('ct','dv_'+from+'_mau_10')
  get('app').href=app.href
@@ -36,7 +38,7 @@ else{
  draw(selected<0?'Chọn bình có màu trước.':'Chọn bình trống hoặc cùng màu trên cùng.')
  }else{
  const next=pour(board,selected,i)
- if(next){historyBoards.push(next);selected=-1}
+ if(next){historyBoards.push(next);selected=-1;signal('start');if(solved(next))signal('finish')}
  draw(next?'Gom mỗi màu về một bình.':'Bình đầy hoặc khác màu. Chọn bình đích khác nhé.')
  }
  }
@@ -44,6 +46,7 @@ else{
  }))
  get('share').onclick=async()=>{
  const link=new URL(location.pathname,location.origin)
+ link.searchParams.set('via','ban')
  if(win)link.searchParams.set('diem',count)
  const text=win?'Mình xếp xong trong '+count+' lượt. Bạn phá được không?':'Bạn gom được ba màu trong 10 lượt không?'
  try{

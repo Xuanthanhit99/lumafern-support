@@ -31,7 +31,9 @@ else{
  const url=new URL(location.href),goal=url.searchParams.get('diem')
  const dest=new URL(el('load').href)
  if(goal&&/^[0-9]{1,3}$/.test(goal))el('goal').textContent='Bạn bè thách bạn vượt '+goal+' điểm.'
- const src=goal?'ban':(['yt','fb','hub','rot','qr'].includes(url.searchParams.get('via'))?url.searchParams.get('via'):'web')
+ const src=studioSource(url)
+ const signal=studioTrial(document.body.dataset.game,src)
+ el('load').addEventListener('click',()=>signal('store'))
  dest.searchParams.set('ct','dv_'+src+'_'+document.body.dataset.game+'_demo11');el('load').href=dest.href
  function render(){
  const s=historyList.at(-1),[a,b]=s.points
@@ -43,13 +45,14 @@ else{
  button.setAttribute('aria-label','Hàng '+(Math.floor(i/n)+1)+', cột '+(i%n+1)+' · '+(sea?(i===s.pos?'Tàu':owner?'Đã ghé':names[type]):colors[owner]||'Cộng '+(next?next.points[s.steps%2]-s.points[s.steps%2]:0)))
  button.textContent=sea?(s.pos===i?'⛵':owner&&['beacon','cargo','fuel'].includes(type)?'✓':signs[type]):owner?['','🟡','🟢'][owner]:next?'+'+(next.points[s.steps%2]-s.points[s.steps%2]):''
  button.className=sea?(i===s.pos?'boat':type):owner?'taken':''
- button.onclick=()=>{if(next){historyList.push(next);render()}}
+ button.onclick=()=>{if(next){historyList.push(next);signal('start');if(next.done)signal('finish');render()}}
  return button
  }))
  el('status').textContent=s.done?(sea?'Đã cập bến! '+score+' điểm sau '+s.steps+' bước.':a===b?'Hòa!':(a>b?'Vàng':'Ngọc')+' thắng '+score+'–'+Math.min(a,b)+'!'):sea?(!el('board').querySelector('button:enabled')?'Mắc kẹt! Lùi một bước nhé.':s.lights<2?'Chạm ô sáng để bật đủ 2 đèn hiệu.':'Đưa tàu về tháp ở góc trên bên phải.'):'Lượt '+colors[s.steps%2+1]+' · Chọn một ô trống.'
  el('undo').disabled=!s.steps
  el('share').onclick=async()=>{
  const link=new URL(location.pathname,location.origin)
+ link.searchParams.set('via','ban')
  if(s.done)link.searchParams.set('diem',score)
  const text=s.done?'Mình đạt '+score+' điểm. Bạn vượt được không?':sea?'Bạn về được hải đăng với 19 nhiên liệu không?':'Đấu với mình một ván trên cùng điện thoại nhé!'
  try{if(navigator.share)await navigator.share({text,url:link.href});else{await navigator.clipboard.writeText(text+' '+link.href);el('status').textContent='Đã chép liên kết.'}}catch(e){if(e.name!=='AbortError')el('status').textContent=link.href}
