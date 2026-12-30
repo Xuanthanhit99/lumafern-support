@@ -15,10 +15,10 @@ nav{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}
 </style><main><video controls playsinline preload="none" poster="HaiDangCuoi.jpg" src="HaiDangCuoi.mp4" aria-label="Cách chơi Hải Đăng Cuối"></video>
 <section><strong>Hải Đăng Cuối · Đoán trước khi xem</strong><h1>Có 13 nhiên liệu. Đi qua một ô bão tốn bao nhiêu?</h1><button type="button">1</button><button type="button">2</button><button type="button">3</button><div aria-live="polite" id="result"></div>
 <a class="download" href="https://apps.apple.com/vn/app/id6846167524?pt=129719928&amp;ct=dv_web_bien_quiz8&amp;mt=8">Tải Hải Đăng Cuối trên App Store ↗</a><br>
-<button id="share">Đố bạn bè</button><nav><a href="co.html">Đảo Cờ</a><a href="mau.html">Color Kingdom</a><a href="../thu-ngay.html">Thử ngay</a><a href="../game-iphone.html">Bộ ba game iPhone</a></nav></section></main>
+<button id="share">Đố bạn bè</button><nav><a href="rot.html">Chơi xếp màu ngay</a><a href="co.html">Đảo Cờ</a><a href="mau.html">Color Kingdom</a><a href="../thu-ngay.html">Thử ngay</a><a href="../game-iphone.html">Bộ ba game iPhone</a></nav></section></main>
 <script>
 const via=new URLSearchParams(location.search).get('via');
-if(['qr','zalo','hub','yt'].includes(via)){
+if(['qr','zalo','hub','yt','rot'].includes(via)){
  const link=document.querySelector('a[href*="apps.apple.com"]');
  const dest=new URL(link.href);
  dest.searchParams.set('ct','dv_'+via+'_bien_play9');
