@@ -33,6 +33,7 @@ else{
  if(goal&&/^[0-9]{1,3}$/.test(goal))el('goal').textContent='Bạn bè thách bạn vượt '+goal+' điểm.'
  const src=studioSource(url)
  const signal=studioTrial(document.body.dataset.game,src)
+ signal('open')
  el('load').addEventListener('click',()=>signal('store'))
  dest.searchParams.set('ct','dv_'+src+'_'+document.body.dataset.game+'_demo11');el('load').href=dest.href
  function render(){
@@ -45,10 +46,13 @@ else{
  button.setAttribute('aria-label','Hàng '+(Math.floor(i/n)+1)+', cột '+(i%n+1)+' · '+(sea?(i===s.pos?'Tàu':owner?'Đã ghé':names[type]):colors[owner]||'Cộng '+(next?next.points[s.steps%2]-s.points[s.steps%2]:0)))
  button.textContent=sea?(s.pos===i?'⛵':owner&&['beacon','cargo','fuel'].includes(type)?'✓':signs[type]):owner?['','🟡','🟢'][owner]:next?'+'+(next.points[s.steps%2]-s.points[s.steps%2]):''
  button.className=sea?(i===s.pos?'boat':type):owner?'taken':''
- button.onclick=()=>{if(next){historyList.push(next);signal('start');if(next.done)signal('finish');render()}}
+ if(!s.steps && i===(sea?43:12))button.classList.add('cue')
+ button.onclick=()=>{if(next){signal('touch');historyList.push(next);signal('start');if(next.done)signal('finish');render()}}
  return button
  }))
  el('status').textContent=s.done?(sea?'Đã cập bến! '+score+' điểm sau '+s.steps+' bước.':a===b?'Hòa!':(a>b?'Vàng':'Ngọc')+' thắng '+score+'–'+Math.min(a,b)+'!'):sea?(!el('board').querySelector('button:enabled')?'Mắc kẹt! Lùi một bước nhé.':s.lights<2?'Chạm ô sáng để bật đủ 2 đèn hiệu.':'Đưa tàu về tháp ở góc trên bên phải.'):'Lượt '+colors[s.steps%2+1]+' · Chọn một ô trống.'
+ if(!s.steps)el('status').textContent=sea?'Đi sang phải 2 ô để bật đèn đầu tiên.':'Vàng đi trước. Đặt cạnh quân cùng màu để được thêm điểm.'
+
  el('undo').disabled=!s.steps
  el('share').onclick=async()=>{
  const link=new URL(location.pathname,location.origin)

@@ -12,7 +12,17 @@ button:hover,button[aria-pressed=true],.download{background:#ffda79;color:#08162
 .download{font-weight:bold;text-decoration:none;margin:16px 0}
 nav{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}
 @media(max-width:640px){main{display:flex;flex-direction:column;padding:16px;gap:12px}video{height:42vh}h1{font-size:24px;margin:8px auto}}
-</style><main><video controls playsinline preload="none" poster="HaiDangCuoi.jpg" src="HaiDangCuoi.mp4" aria-label="Cách chơi Hải Đăng Cuối"></video>
+</style><script>
+ (()=>{
+ const old=new URL(location.href)
+ if(old.searchParams.has('guide')||old.hash==='#video')return
+ const next=new URL('lai-tau.html',old)
+ const src=old.searchParams.get('via')||(old.searchParams.has('fbclid')?'fb':'web')
+ next.searchParams.set('via',src)
+ if(old.searchParams.get('test')==='studio')next.searchParams.set('test','studio')
+ location.replace(next.href)
+ })()
+ </script><main><video controls playsinline preload="none" poster="HaiDangCuoi.jpg" src="HaiDangCuoi.mp4" aria-label="Cách chơi Hải Đăng Cuối"></video>
 <section><a class="download" href="lai-tau.html">Chơi thử Hải Đăng Cuối ngay</a><br><strong>Hải Đăng Cuối · Đoán trước khi xem</strong><h1>Có 13 nhiên liệu. Đi qua một ô bão tốn bao nhiêu?</h1><button type="button">1</button><button type="button">2</button><button type="button">3</button><div aria-live="polite" id="result"></div>
 <a class="download" href="https://apps.apple.com/vn/app/id6846167524?pt=129719928&amp;ct=dv_web_bien_quiz8&amp;mt=8">Tải Hải Đăng Cuối trên App Store ↗</a><br>
 <button id="share">Đố bạn bè</button><nav><a href="rot.html">Chơi xếp màu ngay</a><a href="co.html">Đảo Cờ</a><a href="mau.html">Color Kingdom</a><a href="../thu-ngay.html">Thử ngay</a><a href="../game-iphone.html">Bộ ba game iPhone</a></nav></section></main>

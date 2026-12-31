@@ -1,31 +1,41 @@
+// The campaign is allowlisted. Never include personal identifiers or the referring URL.
 function studioSource(url) {
- const params=url.searchParams
- if(params.has('diem'))return 'ban'
- const channel=params.get('via')
- if(['yt','fb','hub','rot','qr','yt2','fb2','qr2','zalo','ban'].includes(channel))return channel
- return params.has('fbclid')?'fb':'web'
+  const p=url.searchParams
+  if(p.has('diem'))return 'ban'
+  const via=p.get('via')
+  if(['fb','yt','qr','fb2','yt2','qr2','zalo','ban','hub','rot','web'].includes(via))return via
+  if(p.has('fbclid'))return 'fb'
+  try{
+    const host=new URL(document.referrer).hostname
+    if(/(^|\.)(facebook\.com|fb\.com)$/.test(host))return 'fb'
+    if(/(^|\.)(youtube\.com|youtu\.be)$/.test(host))return 'yt'
+  }catch{}
+  return 'web'
 }
 function studioTrial(game,source){
- const testing=new URL(location.href).searchParams.get('test')==='studio'
- const seen=new Set()
- return function signal(action){
-  if(seen.has(action))return
-  seen.add(action)
-  try{
-   if(!testing){
-   const id='dv11:'+game+':'+source+':'+action
-   const last=Number(sessionStorage.getItem(id)||0)
-   if(Date.now()-last<1800000)return
-   sessionStorage.setItem(id,String(Date.now()))
-   const key='dv11:'+new Date().toISOString().slice(0,10)+':'+game+':'+source+':'+action
-   localStorage.setItem(key,String(Number(localStorage.getItem(key)||0)+1))
-   }
-  }catch{}
-  try{
-   const event=testing?'test':action
-   const endpoint='https://dao-co-qa.up.railway.app/trial/'+game+'/'+source+'/'+event
-   fetch(endpoint,{method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,cache:'no-store'}).catch(()=>{})
-  }catch{}
- }
+  const testing=new URL(location.href).searchParams.get('test')==='studio'
+  const pending=new Set(),sent=new Set()
+  return function signal(action){
+    if(pending.has(action)||sent.has(action))return
+    const id='dv11:'+game+':'+source+':'+action
+    try{
+      if(!testing&&Date.now()-Number(sessionStorage.getItem(id)||0)<1800000)return
+    }catch{}
+    const endpoint='https://dao-co-qa.up.railway.app/trial/'+game+'/'+source+'/'+action+(testing?'/test':'')
+    pending.add(action)
+    function record(){
+      pending.delete(action)
+      sent.add(action)
+      if(!testing)try{sessionStorage.setItem(id,String(Date.now()))}catch{}
+    }
+    async function send(){
+      try{
+        const r=await fetch(endpoint,{method:'POST',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,cache:'no-store'})
+        if(r.status===204){record();return}
+      }catch{}
+      pending.delete(action)
+    }
+    send()
+  }
 }
 if(typeof module!=='undefined')module.exports={studioSource,studioTrial}

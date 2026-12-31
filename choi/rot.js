@@ -16,6 +16,7 @@ else{
  const target=Number(url.searchParams.get('diem'))
  const from=studioSource(url)
  const signal=studioTrial('mau',from)
+ signal('open')
  get('app').addEventListener('click',()=>signal('store'))
  const app=new URL(get('app').href)
  app.searchParams.set('ct','dv_'+from+'_mau_10')
@@ -23,7 +24,9 @@ else{
  if(Number.isInteger(target)&&target>=3&&target<=500)get('goal').textContent='Bạn mình hết '+target+' lượt. Mình thử ít hơn nhé!'
  function draw(message){
  const board=historyBoards.at(-1),count=historyBoards.length-1,win=solved(board)
- get('count').textContent=count+' lượt'
+ get('count').textContent=count+' lượt'+(count<=10?' / 10':'')
+ if(count)get('goal').textContent='Gom mỗi màu về một bình. Chỉ rót lên lớp cùng màu hoặc vào bình trống.'
+ if(!count&&!url.searchParams.has('diem'))get('goal').textContent=selected===0?'Chạm bình 4 đang sáng để rót màu tím.':'Chạm bình 1 rồi bình 4 để rót lớp tím đầu tiên.'
  get('undo').disabled=!count
  get('msg').textContent=win?'Xong trong '+count+' lượt! Đố bạn bè phá kỷ lục nhé.':message
  get('rack').replaceChildren(...board.map((layers,i)=>{
@@ -32,14 +35,16 @@ else{
  btn.setAttribute('aria-label','Bình '+(i+1)+': '+(layers.slice().reverse().map(c=>names[c]).join(', ')||'trống'))
  btn.innerHTML=layers.slice().reverse().map(c=>'<span class="c'+c+'">'+marks[c]+'</span>').join('')
  btn.disabled=win
+ if(!count&&((selected<0&&i===0)||(selected===0&&i===3)))btn.classList.add('cue')
  btn.onclick=()=>{
+ if(layers.length)signal('touch')
  if(selected===-1||selected===i){
  selected=layers.length&&selected!==i?i:-1
  draw(selected<0?'Chọn bình có màu trước.':'Chọn bình trống hoặc cùng màu trên cùng.')
  }else{
  const next=pour(board,selected,i)
  if(next){historyBoards.push(next);selected=-1;signal('start');if(solved(next))signal('finish')}
- draw(next?'Gom mỗi màu về một bình.':'Bình đầy hoặc khác màu. Chọn bình đích khác nhé.')
+ draw(next?(historyBoards.length===2?'Được rồi! Giờ rót trắng từ bình 2 sang bình 5.':'Gom mỗi màu về một bình.'):'Bình đầy hoặc khác màu. Chọn bình đích khác nhé.')
  }
  }
  return btn
@@ -57,5 +62,5 @@ else{
  }
  get('undo').onclick=()=>{if(historyBoards.length>1)historyBoards.pop();selected=-1;draw('Đã lùi một lượt.')}
  get('reset').onclick=()=>{historyBoards=[first];selected=-1;draw('Ván mới. Chọn bình đầu tiên.')}
- draw('Chạm bình có màu, rồi chạm bình muốn rót vào.')
+ draw('Bình viền vàng là gợi ý. Bạn có thể thử cách khác.')
 }

@@ -12,7 +12,17 @@ button:hover,button[aria-pressed=true],.download{background:#ffda79;color:#08162
 .download{font-weight:bold;text-decoration:none;margin:16px 0}
 nav{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}
 @media(max-width:640px){main{display:flex;flex-direction:column;padding:16px;gap:12px}video{height:42vh}h1{font-size:24px;margin:8px auto}}
-</style><main><video controls playsinline preload="none" poster="ColorKingdom.jpg" src="ColorKingdom.mp4" aria-label="Cách chơi Color Kingdom"></video>
+</style><script>
+ (()=>{
+ const old=new URL(location.href)
+ if(old.searchParams.has('guide')||old.hash==='#video')return
+ const next=new URL('rot.html',old)
+ const src=old.searchParams.get('via')||(old.searchParams.has('fbclid')?'fb':'web')
+ next.searchParams.set('via',src)
+ if(old.searchParams.get('test')==='studio')next.searchParams.set('test','studio')
+ location.replace(next.href)
+ })()
+ </script><main><video controls playsinline preload="none" poster="ColorKingdom.jpg" src="ColorKingdom.mp4" aria-label="Cách chơi Color Kingdom"></video>
 <section><a class="download" href="rot.html">Chơi thử ngay · Rót trong 10 lượt</a><br><strong>Color Kingdom · Đoán trước khi xem</strong><h1>Trong lời giải này, màu nào được rót sang bình 4 đầu tiên?</h1><button type="button">Trắng</button><button type="button">Tím</button><button type="button">Xanh</button><div aria-live="polite" id="result"></div>
 <a class="download" href="https://apps.apple.com/vn/app/id6846645442?pt=129719928&amp;ct=dv_web_mau_quiz8&amp;mt=8">Tải Color Kingdom trên App Store ↗</a><br>
 <button id="share">Đố bạn bè</button><nav><a href="co.html">Đảo Cờ</a><a href="bien.html">Hải Đăng Cuối</a><a href="../thu-ngay.html">Thử ngay</a><a href="../game-iphone.html">Bộ ba game iPhone</a></nav></section></main>
