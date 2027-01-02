@@ -4,6 +4,12 @@
 <meta property="og:title" content="Đảo Vọng · Một quyết định, 30 năm">
 <meta property="og:description" content="Chia lúa, chia quyền hay giữ kho? Chọn một lần để xem ba làng thay đổi sau 30 năm.">
 <meta property="og:image" content="https://they-remember-dao-vong.poppypos.chatgpt.site/isle512.png">
+<link rel="canonical" href="https://xuanthanhit99.github.io/lumafern-support/choi/dao-vong.html">
+<link rel="alternate" hreflang="vi" href="https://xuanthanhit99.github.io/lumafern-support/choi/dao-vong.html">
+<link rel="alternate" hreflang="en" href="https://xuanthanhit99.github.io/lumafern-support/choi/island-council.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xuanthanhit99.github.io/lumafern-support/choi/dao-vong.html">
+<meta name="twitter:card" content="summary">
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#225866,#071f29 80%);color:#ffedc9;font:16px/1.45 system-ui;min-height:100vh}main{max-width:970px;margin:auto;padding:18px}header,.line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}h1{font:normal clamp(29px,5vw,46px) Georgia;margin:0}small{font-size:12px;font-weight:700;letter-spacing:1.5px;color:#f8c674}p,h2{margin:6px 0 10px}h2{font: bold 23px Georgia}.ocean{display:block;width:100%;border-radius:22px 22px 0 0}.boat{animation:rock 3s ease-in-out infinite alternate}@keyframes rock{to{transform:translateY(4px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 #strip{background:#10434a;padding:12px 18px;border-radius:0 0 16px 16px}.body{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin:14px 0}section,dialog{background:#fff2d5;color:#243c3a;border:0;border-radius:16px;padding:18px}dialog{width:min(490px,94%)}dialog::backdrop{background:#041c28c9}
@@ -14,7 +20,7 @@ html[lang=vi] #about41 [lang=en],html[lang=en] #about41 [lang=vi]{display:none}
 #about41{margin:18px auto;padding:14px;border-radius:14px;background:#fff4d6;color:#193a39;line-height:1.5}
 #about41 p{color:inherit;margin:6px 0}#about41 a{color:#095753;font-weight:bold;display:inline-block;padding:7px 0;text-decoration:underline}
 </style>
-<main><header><div><small>THEY REMEMBER　/　ĐẢO VỌNG</small><h1 id="title"></h1></div><button id="lang" onclick="toggle31()"></button></header>
+<main><header><div><small>THEY REMEMBER　/　ĐẢO VỌNG</small><h1 id="title">Một quyết định, 30 năm</h1></div><button id="lang" onclick="toggle31()"></button></header>
 <p id="goal"></p><div id="art"></div><section id="panel" aria-live="polite"></section>
 <footer><a href="../game-iphone.html" id="studio"></a><button id="share" onclick="share31()"></button></footer><div id="out"></div>
 <aside id="about41">
@@ -508,7 +514,7 @@ function render31(){
  by31('art').innerHTML=art;by31('panel').innerHTML=body
 }
 async function share31(){
- const text=word31('Một quyết định, 30 năm. Bạn có giữ được 100 dân và 15 lúa trên Đảo Vọng?','One decree, 30 years. Can you keep 100 residents and 15 rice on Echo Island?'),url=link31+'?lang='+word31('vi','en');
+ const text=word31('Một quyết định, 30 năm. Bạn có giữ được 100 dân và 15 lúa trên Đảo Vọng?','One decree, 30 years. Can you keep 100 residents and 15 rice on Echo Island?'),url=word31(link31+'?lang=vi','https://xuanthanhit99.github.io/lumafern-support/choi/island-council.html');
  try{if(navigator.share){await navigator.share({title:'They Remember',text,url});return}
  await navigator.clipboard.writeText(text+' '+url);by31('out').textContent=word31('Đã sao chép lời thách đấu.','Challenge copied.')}
  catch(e){if(e.name==='AbortError')return;by31('out').innerHTML='<textarea readonly id="shareline" aria-label="Challenge"></textarea>';by31('shareline').value=text+' '+url;by31('shareline').select()}
