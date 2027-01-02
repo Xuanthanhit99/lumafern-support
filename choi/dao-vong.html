@@ -10,10 +10,23 @@
 button{font:600 15px system-ui;cursor:pointer;background:#f6c66e;border:1px solid #c79e53;border-radius:10px;color:#293f39;padding:10px 12px;min-height:44px}button:hover:enabled{filter:brightness(1.07)}button:disabled{opacity:.52;cursor:default}.primary{background:#165754;color:white;border-color:#165754}.pair{display:flex;gap:6px;margin:10px 0}.pair button{flex:1;padding:8px 4px}.order{display:block;width:100%;text-align:left;margin:6px 0;background:#fffbec}.order span{display:block;font-size:13px;font-weight:400}.face{width:45px;vertical-align:middle}.house{display:flex;align-items:center;gap:9px;width:100%;margin:5px 0;text-align:left;padding:5px 8px;background:#fffbec}.house b{margin-left:auto}#news{border-left:3px solid #bc6635;padding-left:10px;font-size:15px}progress{width:100%;accent-color:#23887b}footer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}#clock{font-size:20px}#roster{max-height:275px;overflow:auto}button:focus-visible{outline:3px solid #f47a38}footer span{flex:1;min-width:170px}@media(max-width:660px){main{padding:10px}.body{display:block}section{margin-bottom:10px;padding:13px}#strip{padding:10px}.ocean{min-height:90px}header button{font-size:13px;padding:7px}p{font-size:15px}}
 
 main{max-width:830px}a{color:#ffdf96}section{margin-top:12px}h1{font-size:clamp(23px,4vw,38px)}header{margin-bottom:10px}.order{padding:12px 14px}.order:hover{background:#fce1a5}.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.timeline div{padding:10px;background:#fffaf0;border-radius:10px}.timeline b,.timeline span{display:block}.goto{display:inline-block;background:#165754;color:white;padding:11px 14px;border-radius:10px;font-weight:650;text-decoration:none}footer{margin:12px 0;justify-content:space-between}section a:not(.goto){color:#135e5b}#result{margin:10px 0}#shareline{width:100%;height:70px;font-size:15px}#art .ocean{border-radius:18px}@media(max-width:500px){.timeline div{padding:6px;font-size:13px}h1{margin-bottom:3px}.order{padding:9px}footer{font-size:13px}}
+html[lang=vi] #about41 [lang=en],html[lang=en] #about41 [lang=vi]{display:none}
+#about41{margin:18px auto;padding:14px;border-radius:14px;background:#fff4d6;color:#193a39;line-height:1.5}
+#about41 p{color:inherit;margin:6px 0}#about41 a{color:#095753;font-weight:bold;display:inline-block;padding:7px 0;text-decoration:underline}
 </style>
 <main><header><div><small>THEY REMEMBER　/　ĐẢO VỌNG</small><h1 id="title"></h1></div><button id="lang" onclick="toggle31()"></button></header>
 <p id="goal"></p><div id="art"></div><section id="panel" aria-live="polite"></section>
-<footer><a href="../game-iphone.html" id="studio"></a><button id="share" onclick="share31()"></button></footer><div id="out"></div></main>
+<footer><a href="../game-iphone.html" id="studio"></a><button id="share" onclick="share31()"></button></footer><div id="out"></div>
+<aside id="about41">
+<div lang="en"><strong>They Remember · Island Council</strong>
+<p>Want to make every decision yourself? Reach year 60 with a united council, at least 100 residents and 15 rice in store.</p>
+<a href="https://they-remember-dao-vong.poppypos.chatgpt.site/island-council">Play the free English game →</a>
+<p id="ai"><b>AI disclosure.</b> Dấu Việt Studio used OpenAI Codex to write and test the simulation code. This challenge and Island Council run on rules in your browser. No live AI model decides what happens to the villages.</p></div>
+<div lang="vi"><strong>They Remember · Đảo Vọng</strong>
+<p>Muốn tự quyết từng lượt? Thử vượt 295 điểm từ năm 30 đến năm 60.</p>
+<a href="https://they-remember-dao-vong.poppypos.chatgpt.site/#duel=0-311111111">Chơi thử miễn phí bằng tiếng Việt →</a>
+<p><b>AI được dùng thế nào?</b> Dấu Việt Studio dùng OpenAI Codex để viết và kiểm thử mã mô phỏng. Trong thử thách này và bản Island Council tiếng Anh, kết quả do trình duyệt tính theo luật chơi đã lập trình.</p></div>
+</aside></main>
 <script>
 
 let near,following8,goal,route; const places=['Forest','Hill','Harbor'],between=(v,a,b)=>Math.min(b,Math.max(a,v)),best=x=>x.indexOf(Math.max(...x)),huts=[[470,472,0],[775,568,0],[314,708,0],[613,880,0],[1415,357,1],[1630,441,1],[1770,621,1],[1490,914,2],[1740,1015,2],[1580,1245,2],[1100,1160,2]];
