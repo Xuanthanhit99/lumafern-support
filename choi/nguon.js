@@ -28,11 +28,14 @@ function studioTrial(game,source){
       sent.add(action)
       if(!testing)try{sessionStorage.setItem(id,String(Date.now()))}catch{}
     }
-    async function send(){
+    async function send(retry=true){
       try{
         const r=await fetch(endpoint,{method:'POST',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,cache:'no-store'})
         if(r.status===204){record();return}
-      }catch{}
+        if(retry && (r.status===503||r.status===502)){setTimeout(()=>send(false),900);return}
+      }catch{
+        if(retry&&navigator.onLine===false){window.addEventListener('online',()=>send(false),{once:true});return}
+      }
       pending.delete(action)
     }
     send()

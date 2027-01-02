@@ -33,11 +33,14 @@ else{
  if(goal&&/^[0-9]{1,3}$/.test(goal))el('goal').textContent='Bạn bè thách bạn vượt '+goal+' điểm.'
  const src=studioSource(url)
  const signal=studioTrial(document.body.dataset.game,src)
+ const heading=document.querySelector('h1'),original=heading.textContent,initialGoal=el('goal').textContent
  signal('open')
  el('load').addEventListener('click',()=>signal('store'))
  dest.searchParams.set('ct','dv_'+src+'_'+document.body.dataset.game+'_demo11');el('load').href=dest.href
  function render(){
  const s=historyList.at(-1),[a,b]=s.points
+ heading.textContent=!s.steps?original:s.done?'Kết quả ván chơi':sea?'Đã bật '+s.lights+'/2 đèn • Bước '+s.steps:'Đến lượt '+colors[s.steps%2+1]+' • '+(25-s.steps)+' ô trống'
+ el('goal').textContent=!s.steps?initialGoal:s.done?'Tải bản iPhone để chơi tiếp.':sea?(s.lights===2?'Tìm đường tới tháp ở góc phải trên.':'Đi qua 🔥 để bật đèn. Tránh bão ⚡ tốn 3 nhiên liệu.'):'Đặt sát quân cùng màu để cộng điểm. Số trên ô là điểm bạn nhận.'
  let score=sea?100+20*s.box+10*(s.lights-2)+s.fuel-s.steps:Math.max(a,b)
  el('score').textContent=sea?'⛽ '+s.fuel+' / 19　🔥 '+s.lights+' / 2　📦 '+s.box:'🟡 Vàng '+a+'　•　🟢 Ngọc '+b
  el('board').replaceChildren(...s.cells.map((owner,i)=>{

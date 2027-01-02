@@ -25,8 +25,8 @@ else{
  function draw(message){
  const board=historyBoards.at(-1),count=historyBoards.length-1,win=solved(board)
  get('count').textContent=count+' lượt'+(count<=10?' / 10':'')
- if(count)get('goal').textContent='Gom mỗi màu về một bình. Chỉ rót lên lớp cùng màu hoặc vào bình trống.'
- if(!count&&!url.searchParams.has('diem'))get('goal').textContent=selected===0?'Chạm bình 4 đang sáng để rót màu tím.':'Chạm bình 1 rồi bình 4 để rót lớp tím đầu tiên.'
+ if(!count&&!(Number.isInteger(target)&&target>=3&&target<=500))get('goal').textContent=selected===0?'Chạm bình 4 đang sáng để rót màu tím.':'Chạm bình 1 rồi bình 4 để rót lớp tím đầu tiên.'
+ if(count)get('goal').textContent=win?'Bạn đã gom đủ ba màu!':count===1&&board[1].at(-1)===0&&!board[4].length?'Chạm bình 2 rồi bình 5 để rót màu trắng.':'Chọn một bình rồi rót vào bình trống hoặc cùng màu.'
  get('undo').disabled=!count
  get('msg').textContent=win?'Xong trong '+count+' lượt! Đố bạn bè phá kỷ lục nhé.':message
  get('rack').replaceChildren(...board.map((layers,i)=>{
@@ -35,6 +35,7 @@ else{
  btn.setAttribute('aria-label','Bình '+(i+1)+': '+(layers.slice().reverse().map(c=>names[c]).join(', ')||'trống'))
  btn.innerHTML=layers.slice().reverse().map(c=>'<span class="c'+c+'">'+marks[c]+'</span>').join('')
  btn.disabled=win
+ if(count===1&&board[1].at(-1)===0&&!board[4].length&&((selected<0&&i===1)||(selected===1&&i===4)))btn.classList.add('cue')
  if(!count&&((selected<0&&i===0)||(selected===0&&i===3)))btn.classList.add('cue')
  btn.onclick=()=>{
  if(layers.length)signal('touch')
