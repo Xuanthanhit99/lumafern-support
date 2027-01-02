@@ -1,0 +1,504 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đảo Vọng · Một quyết định, 30 năm | They Remember</title>
+<meta name="description" content="Chỉ được ra một lệnh cho ba làng. Bạn có thể giữ hòa bình và đủ lúa cho 100 người sau 30 năm? Chơi thử ngay trên trình duyệt.">
+<meta property="og:title" content="Đảo Vọng · Một quyết định, 30 năm">
+<meta property="og:description" content="Chia lúa, chia quyền hay giữ kho? Chọn một lần để xem ba làng thay đổi sau 30 năm.">
+<meta property="og:image" content="https://they-remember-dao-vong.poppypos.chatgpt.site/isle512.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#225866,#071f29 80%);color:#ffedc9;font:16px/1.45 system-ui;min-height:100vh}main{max-width:970px;margin:auto;padding:18px}header,.line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}h1{font:normal clamp(29px,5vw,46px) Georgia;margin:0}small{font-size:12px;font-weight:700;letter-spacing:1.5px;color:#f8c674}p,h2{margin:6px 0 10px}h2{font: bold 23px Georgia}.ocean{display:block;width:100%;border-radius:22px 22px 0 0}.boat{animation:rock 3s ease-in-out infinite alternate}@keyframes rock{to{transform:translateY(4px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#strip{background:#10434a;padding:12px 18px;border-radius:0 0 16px 16px}.body{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin:14px 0}section,dialog{background:#fff2d5;color:#243c3a;border:0;border-radius:16px;padding:18px}dialog{width:min(490px,94%)}dialog::backdrop{background:#041c28c9}
+button{font:600 15px system-ui;cursor:pointer;background:#f6c66e;border:1px solid #c79e53;border-radius:10px;color:#293f39;padding:10px 12px;min-height:44px}button:hover:enabled{filter:brightness(1.07)}button:disabled{opacity:.52;cursor:default}.primary{background:#165754;color:white;border-color:#165754}.pair{display:flex;gap:6px;margin:10px 0}.pair button{flex:1;padding:8px 4px}.order{display:block;width:100%;text-align:left;margin:6px 0;background:#fffbec}.order span{display:block;font-size:13px;font-weight:400}.face{width:45px;vertical-align:middle}.house{display:flex;align-items:center;gap:9px;width:100%;margin:5px 0;text-align:left;padding:5px 8px;background:#fffbec}.house b{margin-left:auto}#news{border-left:3px solid #bc6635;padding-left:10px;font-size:15px}progress{width:100%;accent-color:#23887b}footer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}#clock{font-size:20px}#roster{max-height:275px;overflow:auto}button:focus-visible{outline:3px solid #f47a38}footer span{flex:1;min-width:170px}@media(max-width:660px){main{padding:10px}.body{display:block}section{margin-bottom:10px;padding:13px}#strip{padding:10px}.ocean{min-height:90px}header button{font-size:13px;padding:7px}p{font-size:15px}}
+
+main{max-width:830px}a{color:#ffdf96}section{margin-top:12px}h1{font-size:clamp(23px,4vw,38px)}header{margin-bottom:10px}.order{padding:12px 14px}.order:hover{background:#fce1a5}.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.timeline div{padding:10px;background:#fffaf0;border-radius:10px}.timeline b,.timeline span{display:block}.goto{display:inline-block;background:#165754;color:white;padding:11px 14px;border-radius:10px;font-weight:650;text-decoration:none}footer{margin:12px 0;justify-content:space-between}section a:not(.goto){color:#135e5b}#result{margin:10px 0}#shareline{width:100%;height:70px;font-size:15px}#art .ocean{border-radius:18px}@media(max-width:500px){.timeline div{padding:6px;font-size:13px}h1{margin-bottom:3px}.order{padding:9px}footer{font-size:13px}}
+</style>
+<main><header><div><small>THEY REMEMBER　/　ĐẢO VỌNG</small><h1 id="title"></h1></div><button id="lang" onclick="toggle31()"></button></header>
+<p id="goal"></p><div id="art"></div><section id="panel" aria-live="polite"></section>
+<footer><a href="../game-iphone.html" id="studio"></a><button id="share" onclick="share31()"></button></footer><div id="out"></div></main>
+<script>
+
+let near,following8,goal,route; const places=['Forest','Hill','Harbor'],between=(v,a,b)=>Math.min(b,Math.max(a,v)),best=x=>x.indexOf(Math.max(...x)),huts=[[470,472,0],[775,568,0],[314,708,0],[613,880,0],[1415,357,1],[1630,441,1],[1770,621,1],[1490,914,2],[1740,1015,2],[1580,1245,2],[1100,1160,2]];
+function rng(n){return ()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296)}
+const data=[
+['Mây','Người giữ hạt',540,683,0,4,'Mùa khô trước, tôi giữ được đúng ba hạt. Nếu đem gieo cả ba, mùa sau còn gì để ăn?'],
+['Nâu','Thợ đan giỏ',365,790,3,6,'Tôi đan giỏ tròn để chuyền cơm. Chẳng ai biết đâu là phần của mình, nên ai cũng đợi nhau.'],
+['Mầm','Người ươm cây',640,503,0,5,'Tôi thử gõ lên vỏ cây mỗi sáng. Liệu hạt dưới đất có nghe thấy không?'],
+['Lụa','Thợ nhuộm',467,954,1,4,'Lá chàm phải đun thật lâu. Tôi muốn giữ lửa đến khi vải xanh như biển.'],
+['Sóc','Người hái quả',809,688,3,4,'Tán cây cho bóng mát cả làng. Giỏ quả của tôi cũng phải đủ cho mọi người.'],
+['Sim','Người gọi chim',745,875,2,5,'Một con vịt lạc đàn ở hồ sen phía đông. Tôi có thể gọi nó về bằng nhịp trống không?'],
+['Trúc','Thợ làm vườn',422,572,0,6,'Nếu trồng cả vườn thành những vòng tròn, lũ trẻ sẽ tìm thấy lối vào chứ?'],
+['Đá','Người giữ bếp',1500,493,1,5,'Tôi từng ngủ quên khi canh bếp. Sáng ra cả làng phải đi xin lửa.'],
+['Hổ Phách','Thợ gốm',1696,530,1,6,'Chiếc bình nào cũng bắt đầu từ một vòng tròn. Lửa mới là thứ khiến nó bền.'],
+['Gió','Người báo mưa',1260,421,0,5,'Đứng trên đỉnh đồi, tôi nghe được tiếng mưa từ rất xa. Khi nào nên gieo hạt?'],
+['Sỏi','Người nhặt củi',1580,676,1,4,'Lá tươi bọc than hồng có giữ được lửa đến sáng không nhỉ?'],
+['Bông','Người nấu súp',1810,703,3,5,'Trống vừa vang là mọi người đổ về. Nhưng nồi súp thì cứ vơi đi.'],
+['Vân','Người vẽ sao',1365,636,2,6,'Từ đây tôi thấy đàn chim bay vòng tròn. Có lẽ chúng đang tìm đường về hồ.'],
+['Sáo','Người chèo thuyền',1620,1080,2,6,'Dòng nước xoáy mạnh lắm. Hôm qua tôi suýt quên mái chèo khi thấy con vịt nhỏ.'],
+['Muối','Người giữ kho',1873,1010,3,4,'Đêm qua sóng ngập kho. Tôi đã gói những nắm cơm cuối cùng vào lá.'],
+['Mực','Thợ đóng thuyền',1450,1190,2,5,'Tôi muốn đưa cả đàn vịt qua biển mà chẳng lạc mất con nào.'],
+['San Hô','Người nhặt vỏ ốc',1720,1220,3,6,'Tôi xếp vỏ ốc quanh mâm để đếm xem còn ai chưa được ăn.'],
+['Rêu','Người trồng lúa',1370,978,0,4,'Khi nước mặn tràn vào ruộng, tôi phải mang hạt giống lên cao.'],
+['Tôm','Người gác đèn',2000,842,1,5,'Tôi gõ trống trong sương. Giá mà thuyền ngoài khơi thấy được lửa trên bờ.'],
+['Linh','Người chăm vịt',1140,1290,2,4,'Tôi nhặt được một chiếc lá giống hệt vương miện. Thử đội lên con vịt kia xem!']
+];
+const folk=data.map(([name,job,x,y,skill,sign,line],id)=>({name,job,x,y,skill,sign,line,id,v:id<7?0:id<13?1:2}));
+let life=true,people=[],alive=[],events=[],yr=0,progress=0,paused=false,speed=1,pinned=0,following=false,rnd,step3=-1,uiAt=0,worldSeed=312,back3=[],treePage=0;
+const stage3=['Sớm mai','Làm việc','Gặp gỡ','Về nhà'],place3=['ruộng','lò gốm','bờ nước','kho chung'],job3=['Nông dân','Thợ gốm','Người chèo thuyền','Người giữ kho'],work3=['Gieo hạt','Nung gốm','Chăm đàn vịt','Chia lương thực'],first3='An Mai Hạ Lam Vy Tú Thanh Nguyên Nhi Thi Vũ Kha Anh Hồ Dương Kim Hà Trà Quế San Như Hân Yên Vi Bảo Cát Cúc Duy Sen Hòa'.split(' '),second3='Bình Nam Liên Tâm Ngọc Khôi Quỳnh Hà My Giang Đan Tùng Chi Minh Phong Vinh Đào Thảo Kiên Lâm Hải Huy Thu Sơn Long Trâm Lộc Châu Hương Bách'.split(' ');
+const ages=p=>(p.death??yr)-p.born,fullName=i=>people[i]?.name||'—',living=p=>p.death==null;
+const villageJobs=[[[462,601],[792,642],[820,852],[444,777]],[[1255,453],[1535,520],[1373,700],[1782,711]],[[1290,929],[1710,1078],[1200,1120],[1800,1170]]];
+function log3(text,ids,type='life'){let ev={year:yr,text,ids,type};events.push(ev);for(let id of ids)people[id].story.push(ev)}
+function spawn3(name,v,born,skill,parents=[],base=null){
+let id=people.length,home=parents.length?people[parents[0]].house:huts.map((u,i)=>u[2]===v?i:-1).filter(i=>i>=0)[id%huts.filter(u=>u[2]===v).length],h=huts[home];
+let p={id,name,v,born,skill,parents,house:home,x:base?.x??h[0],y:base?.y??h[1]+35,job:base?.job||job3[skill],children:[],friends:{},story:[],partner:null,wedding:null,death:null,gen:parents.length?Math.max(...parents.map(i=>people[i].gen))+1:1,lifeSpan:68+Math.floor(rnd()*23),walk:[],face:1,active:'Đang thức dậy',stock:0,trait:Math.floor(rnd()*4),ancestor:new Set(parents),origin:base?.line};
+for(let i of parents)for(let j of people[i].parents){p.ancestor.add(j);for(let k of people[j].parents)p.ancestor.add(k)}
+p.faith=parents.length?people[parents[id%2]].faith:null;people.push(p);alive.push(p);return p
+}
+function reset3(){init4();yr=0;progress=0;people=[];alive=[];events=[];rnd=rng(worldSeed);step3=-1;for(let n of folk)spawn3(n.name,n.v,-(20+Math.floor(rnd()*10)),n.skill,[],n);log3('Hai mươi người lập ba làng trên Đảo Vọng.',[]);near=null;following=false;route=[];goal=null;back3=[];replay4()}
+function bond(l,r,inc){let prev=l.friends[r.id]||0,lvl=Math.min(100,prev+inc);l.friends[r.id]=r.friends[l.id]=lvl;if(prev<40&&lvl>=40)log3(l.name+' và '+r.name+' trở thành bạn.',[l.id,r.id],'friend')}
+function kin(l,r){if(l.ancestor.has(r.id)||r.ancestor.has(l.id))return true;for(let i of l.ancestor)if(r.ancestor.has(i))return true;return false}
+function annual(){
+if(yr>=1000){paused=true;return}
+yr++;
+for(let p of alive){
+if(ages(p)>=p.lifeSpan){p.death=yr;log3(p.name+' qua đời ở tuổi '+ages(p)+'.',[p.id,...p.children,...(p.partner==null?[]:[p.partner])],'death');continue}
+if(ages(p)===18)log3(p.name+' trưởng thành, trở thành '+p.job.toLowerCase()+'.',[p.id,...p.parents],'career');
+if(ages(p)>=18)p.stock+=2+(p.skill===3?1:0);
+}
+alive=alive.filter(living);
+for(let l of alive){
+let pals=alive.filter(r=>r!==l&&Math.abs(ages(r)-ages(l))<16&&(l.v===r.v||l.skill===r.skill));
+if(pals.length){let r=pals[Math.floor(rnd()*pals.length)];bond(l,r,9+(l.skill===r.skill?10:0)+(l.trait===r.trait?6:0))}
+}
+let singles=alive.filter(p=>p.partner===null&&ages(p)>=20&&ages(p)<=48);
+for(let l of singles){
+if(l.partner!=null)continue;
+let options=singles.filter(r=>l!==r&&r.partner===null&&Math.abs(ages(l)-ages(r))<=12&&!kin(l,r));
+let score=r=>(l.friends[r.id]||0)+(l.v===r.v?14:0)+(l.trait===r.trait?6:0)+(r.skill===l.skill?7:0)-Math.abs(ages(l)-ages(r));
+let r=options.sort((a,b)=>score(b)-score(a))[0];if(!r)continue;
+bond(l,r,13+Math.floor(rnd()*11));
+if(l.friends[r.id]<60||rnd()>.76)continue;
+l.partner=r.id;r.partner=l.id;l.wedding=r.wedding=yr;r.house=l.house;r.v=l.v;
+log3(l.name+' và '+r.name+' kết hôn tại làng '+places[l.v]+'.',[l.id,r.id],'marry')
+}
+for(let p of alive.slice()){
+if(p.partner==null||p.partner<p.id||p.wedding>=yr||p.children.length>=4)continue;
+let q=people[p.partner];if(!living(q)||Math.min(ages(p),ages(q))<21||Math.max(ages(p),ages(q))>45)continue;
+if(p.children.length&&ages(people[p.children.at(-1)])<3)continue;
+let chance=p.children.length===0?.73:p.children.length===1?.53:p.children.length===2?.24:.10;
+if(alive.length>104)chance*=.18;else if(alive.length>85)chance*=.43;
+if(alive.length>=128||rnd()>chance||p.stock+q.stock<4)continue;
+p.stock-=2;q.stock-=2;
+let id=people.length-20,nm=first3[(id*7)%30]+' '+second3[(Math.floor(id/30)+id*13)%30]+(id>=900?' '+(1+Math.floor(id/900)):'');
+let c=spawn3(nm,p.v,yr,rnd()<.8?(rnd()<.5?p.skill:q.skill):Math.floor(rnd()*4),[p.id,q.id]);p.children.push(c.id);q.children.push(c.id);
+log3(p.name+' và '+q.name+' đón con '+c.name+'.',[p.id,q.id,c.id],'birth')
+}
+annual4();replay4();if(yr===1000)paused=true;
+}
+let over=true,dirty4=true,states,links,chron,orders=[],power,politics,chosen=0,section4=0,last4=0,render4=0,progress4=0,era4=0;
+const kingdoms=['Lâm Quốc','Thạch Thành','Hải Liên'],banner=['#146044','#a84a26','#225198'],goods=['Lúa','Gốm','Cá'],gods=['Đạo Tán Lá','Hội Lửa Thiêng','Đạo Thủy Triều'],symbols=['❧','☀','◉'],faithName=z=>z==null?'Chưa theo đạo':gods[z],fx=['Làng tăng dự trữ lương thực.','Lò gốm hỗ trợ nghiên cứu.','Thương nhân thu thêm thuế cảng.'];
+const sciences=[['Thủy lợi','Tăng sản lượng lương thực mỗi năm.'],['Lò nung','Mỗi năm sản xuất thêm hàng hóa.'],['Thuyền buồm','Đoàn buôn chở thêm một kiện.'],['Chữ viết','Tăng tốc nghiên cứu và củng cố chính quyền.'],['Thành lũy','Tăng sức phòng thủ khi chiến tranh.'],['Y thuật','Tăng tuổi thọ cho trẻ sinh sau phát minh.'],['Máy in','Tăng tốc truyền đạo và nghiên cứu.'],['Cơ khí','Tăng năng suất và sức mạnh quân đội.']];
+function init4(){
+politics=rng(worldSeed*7621+11);power=3;chron=[];states=places.map((name,i)=>({i,realm:false,year:null,head:null,goods:8,food:16,money:6,faith:null,devotion:0,xp:0,tech:[],order:[[0,1,3,2,5,4,6,7],[1,3,4,0,2,6,5,7],[2,0,1,3,5,6,4,7]][i],orderPts:0,loss:0,sales:0,wins:0}));
+links=[[0,1],[1,2],[2,0]].map(([a,b],i)=>({a,b,i,trust:36+7*i,war:0,trade:false,volume:0,truce:0,pressure:0,reason:'Hai bên đang mở đường.'}));dirty4=true}
+const name4=i=>states[i].realm?kingdoms[i]:'Làng '+places[i],members=i=>alive.filter(p=>p.v===i),tech4=(s,j)=>s.tech.includes(j),routes4=i=>links.filter(l=>l.a===i||l.b===i);
+function statFaith(s){let counts=[0,0,0];for(let p of members(s.i))if(p.faith!=null)counts[p.faith]++;return counts}
+function announce(type,text,vs=[],ids=[]){
+let e={type,year:yr,text,vs,ids:[...new Set(ids.filter(i=>i!=null))]};chron.push(e);if(e.ids.length)log3(text,e.ids,'world')
+}
+function relocate4(p,v){
+let old=p.v;if(v===old)return;
+let group=[p,...alive.filter(n=>n.v===old&&(n.id===p.partner||p.children.includes(n.id)&&ages(n)<18))];
+for(let n of group){n.v=v;n.house=huts.findIndex(h=>h[2]===v)}
+announce('Dân cư',p.name+' đưa gia đình từ '+places[old]+' sang '+places[v]+' lập nghiệp.',[old,v],group.map(n=>n.id))
+}
+function grow4(s){
+let i=s.i,m=members(i),adults=m.filter(n=>ages(n)>=18),workers=adults.length;
+if(!m.length)return;
+if(s.head==null||!living(people[s.head])||people[s.head].v!==i){
+let h=adults.sort((a,b)=>b.stock-a.stock||ages(b)-ages(a))[0];s.head=h?.id??null;
+if(h&&s.realm)announce('Quốc gia',h.name+' lên nắm quyền tại '+name4(i)+'.',[i],[h.id])}
+let active=statFaith(s),lead=Math.max(...active)>0?best(active):null;
+let bad=(yr+13*i)%31<4&&yr>9;
+s.food=between(s.food+Math.ceil(workers*.52)+2+(tech4(s,0)?4:0)+(lead===0?2:0)-Math.ceil(m.length*.35)-(bad?14:0),0,120);
+s.goods=between(s.goods+1+Math.floor(workers/8)+(tech4(s,1)?2:0)+(tech4(s,7)?2:0),0,100);
+s.money=between(s.money+Math.floor(workers/10),0,9999);
+s.devotion+=2+Math.floor(m.length/5)+(bad?4:0);
+if(s.faith==null&&s.devotion>=15+i*3&&s.head!=null){
+s.faith=i;let priest=adults.find(p=>p.skill===i)||people[s.head];priest.faith=i;
+announce('Tôn giáo',priest.name+' lập '+gods[i]+' ở '+places[i]+'. '+fx[i],[i],[priest.id])}
+if(s.faith!=null){
+for(let k=0;k<(tech4(s,6)?3:1);k++){let p=m[Math.floor(politics()*m.length)];if(p.faith==null||politics()<.09)p.faith=i}}
+s.orderPts+=1+Math.min(3,workers/6)+(s.food>10?1:0)+(tech4(s,3)?1:0);
+if(!s.realm&&s.orderPts>=22+4*i&&s.money>=5&&s.head!=null){s.realm=true;s.year=yr;announce('Quốc gia',people[s.head].name+' thống nhất làng '+places[i]+', lập '+kingdoms[i]+'.',[i],[s.head])}
+if(s.tech.length<8){
+s.xp+=1+workers*.13+(lead===1?1:0)+(tech4(s,3)?2:0)+(tech4(s,6)?3:0)+routes4(i).filter(l=>l.trade).length;
+let cost=cost4(s);if(s.xp>=cost&&adults.length){s.xp-=cost;let j=s.order[s.tech.length],p=adults.find(z=>z.skill===j%4)||adults[0];s.tech.push(j);announce('Công nghệ',p.name+' phát triển '+sciences[j][0]+' ở '+places[i]+'. '+sciences[j][1],[i],[p.id])}}
+if(tech4(s,5))for(let p of m)if(p.born===yr)p.lifeSpan+=5;
+}
+function cost4(s){return 28+s.tech.length*18}
+function power4(s){return Math.round(members(s.i).filter(p=>ages(p)>=18).length*.65+Math.min(12,s.money/6)+(tech4(s,4)?9:0)+(tech4(s,7)?6:0)+5)}
+function setPeace(l,timeout){l.war=0;l.truce=yr+timeout;l.pressure=0;l.trust=52;l.reason='Đình chiến đến năm '+l.truce}
+function transact(l){
+let {a,b}=l,A=states[a],B=states[b],vs=[a,b],pair=name4(a)+' và '+name4(b),dry=A.food<12||B.food<12;
+if(l.war){
+for(let s of [A,B]){s.money=Math.max(0,s.money-5);s.food=Math.max(0,s.food-9);for(let p of members(s.i))p.stock=Math.max(0,p.stock-2)}
+l.war++;
+if(l.war>=4+Math.floor(politics()*3)){
+let winner=power4(A)+politics()*22>power4(B)+politics()*22?A:B,loser=winner===A?B:A;
+let tax=Math.min(loser.money,18);loser.money-=tax;winner.money+=tax;winner.wins++;loser.loss++;
+let victim=members(loser.i).find(p=>ages(p)>20&&p.id!==loser.head);
+announce('Chiến tranh',name4(winner.i)+' thắng '+name4(loser.i)+', nhận '+tax+' vàng. Hai nước đình chiến 16 năm.',vs,[winner.head,loser.head]);
+if(victim&&members(loser.i).length>13)relocate4(victim,3-a-b);
+setPeace(l,16)}
+return}
+let shock=yr>=14&&((yr+19*l.i)%53===21||politics()<.027);
+let pressure=dry?7:1;
+l.pressure=Math.max(0,l.pressure+pressure+(shock?34:0)+politics()*2-(yr<l.truce?9:0));
+l.trust=between(l.trust+(l.trade?1:.4)-(dry?5:0)-(shock?29:0),0,95);
+if(shock||dry)l.reason=dry?'Cạnh tranh lương thực':'Tranh chấp quyền thu phí';
+if(A.realm&&B.realm&&yr>=l.truce&&(l.pressure>=80||l.trust<12)&&!links.some(x=>x.war)){
+l.war=1;l.trade=false;l.trust=0;l.reason=dry?'Tranh nguồn lương thực':'Tranh quyền thu phí đường buôn';
+announce('Chiến tranh',pair+' khai chiến. '+l.reason+'. Đường buôn đóng cửa.',vs,[A.head,B.head]);return}
+let units=Math.min(A.goods,B.goods,1+Number(tech4(A,2)||tech4(B,2)));
+let open=yr>=4+l.i*2&&units>0&&(l.trust>15||yr<l.truce);
+if(open){
+if(!l.trade)announce('Giao thương',pair+' mở tuyến đổi '+goods[a].toLowerCase()+' lấy '+goods[b].toLowerCase()+'.',vs);
+l.trade=true;l.volume+=units;
+for(let s of [A,B]){
+let other=s===A?B:A;s.goods-=units;s.sales+=units;s.money=Math.min(9999,s.money+units+(best(statFaith(s))===2?1:0));s.food=Math.min(120,s.food+(other.i===1?0:units));
+let town=members(s.i),trader=town.filter(p=>ages(p)>=18);if(trader.length)trader[yr%trader.length].stock+=units;
+if(other.faith!=null&&town.length&&politics()<.25){let p=town[Math.floor(politics()*town.length)];p.faith=other.faith}
+}
+}else l.trade=false;
+}
+function annual4(){
+for(let s of states)if(members(s.i).length<4||!members(s.i).some(p=>ages(p)>=18)){
+let biggest=states.slice().sort((l,r)=>members(r.i).length-members(l.i).length)[0],p=members(biggest.i).find(p=>ages(p)>=20&&ages(p)<55&&p.id!==biggest.head);
+if(p&&members(biggest.i).length>8)relocate4(p,s.i)}
+for(let s of states)grow4(s);for(let l of links)transact(l);if(yr%5===0)power=Math.min(6,power+1);
+dirty4=true}
+const moves4=['Cấp lương','Tài trợ học giả','Hòa giải','Mở hội chợ'];
+function do4([year,k,id]){
+let s=states[id],l=links[id];power--;
+if(k===0)s.food=Math.min(120,s.food+45);
+if(k===1)s.xp+=40;
+if(k===2)setPeace(l,20);
+if(k===3){l.trust=Math.min(100,l.trust+35);l.pressure=Math.max(0,l.pressure-35);for(let v of [l.a,l.b])states[v].goods+=8}
+announce('Can thiệp',moves4[k]+' · '+(k<2?name4(id):places[l.a]+' ↔ '+places[l.b])+'.',k<2?[id]:[l.a,l.b]);dirty4=true
+}
+function replay4(){for(let o of orders)if(o[0]===yr)do4(o)}
+function siblings(p){return [...new Set(p.parents.flatMap(i=>people[i].children))].filter(i=>i!==p.id)}function family7(id){let p=people[id];return [...new Set([id,...p.parents,...p.children,p.partner,...siblings(p)].filter(i=>i!=null&&people[i]))]}let memories8=[],choices8=[],start8=0;
+function remember8(n,m,via,depth){
+ if(!living(n)||n.mem8?.some(x=>x.key===m.key))return;
+ let x={...m,depth,via};(n.mem8??=[]).push(x);
+ let text=n.name+(via==null?' ghi nhớ ': ' nghe '+fullName(via)+' kể lại ')+x.story;
+ log3(text,[n.id],'legacy')
+}
+function pass8(n){
+ for(let id of n.parents)for(let m of people[id].mem8||[])remember8(n,m,id,m.depth+1)
+}
+function scar8(kind,no,where,t,foe,enemy){
+ let group=[],txt,n;
+ if(kind==='death'){
+  n=people[no];if(!n||!living(n))return;
+  n.death=yr;group=family7(no);alive=alive.filter(living);
+  txt=n.name+' tử trận tại '+where;
+  for(let i of group)people[i].stock=Math.max(0,people[i].stock-4)
+ }else{
+  n=alive.find(a=>a.v===no&&a.children.length&&ages(a)>=18)||alive.find(a=>a.v===no)||alive[0];if(!n)return;
+  let v=(no+1)%3;group=[n.id,...alive.filter(a=>a.id!==n.id&&(a.id===n.partner||n.children.includes(a.id)&&ages(a)<18)).map(a=>a.id)];
+  for(let i of group){let a=people[i];a.v=v;a.house=huts.findIndex(x=>x[2]===v);a.x=huts[a.house][0]+(i%5)*11;a.y=huts[a.house][1]+48;a.stock=Math.floor(a.stock/2);a.walk=[]}
+  txt='gia đình '+n.name+' mất nhà ở '+where+', sơ tán đến làng '+places[v]
+ }
+ let m={key:memories8.length,year:yr,who:n.id,kind,where,foe,enemy,story:'năm '+yr+', '+txt+'.',group};
+ memories8.push(m);
+ let text=txt[0].toUpperCase()+txt.slice(1)+'. '+(kind==='death'?'Người thân mất 4 vật tư mỗi người.':'Gia đình chỉ giữ được một nửa vật tư.');
+ log3(text,group,'war7');chron.push({year:yr,type:'Chiến tranh',text,ids:group,vs:[0,1,2]});
+ for(let i of group)remember8(people[i],m,null,0);
+ for(let a of alive)if(n.children.includes(a.id)||a.parents.some(i=>people[i].mem8?.some(x=>x.key===m.key))) {
+  let via=a.parents.find(i=>people[i].mem8?.some(x=>x.key===m.key))??n.id;
+  remember8(a,m,via,(people[via].mem8?.find(x=>x.key===m.key)?.depth||0)+1);
+  let x=a.mem8?.find(x=>x.key===m.key);if(x&&n.children.includes(a.id))x.depth=1
+ }
+}
+function advance8(e){
+ if(e[0]!=='year'){scar8(...e);return}
+ let context=e[1],old=people.length;annual();step3=-1;
+ for(let n of people.slice(old))pass8(n);
+ for(let n of alive){
+  if(ages(n)<18||!n.mem8)continue;
+  let m=n.mem8.filter(x=>x.depth>0&&yr>x.year&&!n.dec8?.includes(x.foe)).sort((a,b)=>a.depth-b.depth||(b.kind==='death')-(a.kind==='death')||b.year-a.year)[0];
+  if(!m)continue;
+  let [status,rep,route]=context[m.foe]||['unknown',0,false],war=status==='war',tie=status==='ally'||route;
+  let losses=n.mem8.filter(x=>x.foe===m.foe&&x.kind==='death').length,child=n.children.some(i=>living(people[i])),parent=n.parents.map(i=>people[i].vote8).find(x=>x?.foe===m.foe);
+  let score=[1.1,.35,-.45,-1.4][n.trait]+(war?.9:0)+(losses?Math.min(.8,losses*.35):0)-(child?.85:0)-(tie?1.6:0)-Math.max(0,rep)*.013-.35*(m.depth-1)+(parent?(parent.raid?.45:-.45):0)+(((n.id*31+worldSeed+17*m.key)%19)-9)/10;
+  let raid=score>.58;
+  let reason=['Tôi muốn một lời đáp rõ ràng','Tôi muốn biết vì sao chuyện ấy xảy ra','Tôi nhớ những bữa cơm đông đủ','Tôi lo cho những đứa trẻ'][n.trait]+(child?', giờ chính tôi cũng đã có con':tie?', nay thuyền hai bên đã lại qua':war?', ngoài khơi vẫn còn tiếng trống trận':', đã nhiều năm từ ngày ấy')+'.';
+  let vow=raid?(m.foe==null?'Tôi sẽ dựng lũy ở quê nhà để đòi lại món nợ này.':'Tôi sẽ chặn chuyến tiếp tế của '+m.enemy+'.'):(m.foe==null?'Tôi sẽ góp lúa nuôi trẻ mồ côi.':'Tôi sẽ gửi thư cầu hòa đến '+m.enemy+'.');
+  let v={id:n.id,year:yr,age:ages(n),name:n.name,key:m.key,foe:m.foe,raid,reason,vow,via:m.via,depth:m.depth};
+  choices8.push(v);n.vote8=v;(n.dec8??=[]).push(m.foe);
+  let text=n.name+' chọn '+(raid?'trả thù':'hòa giải')+' vì nhớ '+m.story+' '+vow;
+  log3(text,[n.id],'choice');chron.push({year:yr,type:'Ký ức',text,ids:[n.id],vs:[n.v]})
+ }
+}
+
+let council9;
+const names9=['Hỏa Kỳ','Bạch Hạc','Kim Thành'],aim9=['Đòi nợ máu','Đàm phán hòa bình','Giữ kho và thành'],phase9=['Tranh quyền','Nổi loạn','Nội chiến'];
+function news9(text,ids=[],type='Hội đồng'){
+ let item={year:yr,text,ids:[...new Set(ids.filter(i=>i!=null))],type};
+ council9.log.push(item);chron.push({...item,vs:[0,1,2]});log3(text,item.ids,'politics')
+}
+function kin9(){
+ let c=council9;
+ for(let p of people)if(p.line9==null){
+  let root=p.parents.length?people[p.parents[0]].line9:Math.min(p.id,p.partner??p.id);
+  p.line9=root;
+  c.clans[root]??={id:root,name:fullName(root),side:-1,hate:0,against:null,old:0,debts:[],mandate:0}
+ }
+ for(let h of Object.values(c.clans)){
+  h.ids=alive.filter(p=>p.line9===h.id).map(p=>p.id);
+  h.voters=h.ids.filter(i=>ages(people[i])>=18);
+  h.gen=Math.max(1,...h.ids.map(i=>people[i].gen));
+ }
+}
+function seed9(){
+ council9={clans:{},parties:[],log:[],ruler:-1,stage:0,rebel:-1,year:yr,cool:0,peace:0,dead:[],heat:0,front:[],toll:0,boost:[0,0,0],turn:0};
+ kin9();vote9(true)
+}
+function wound9(h,amount,against,why){
+ h.hate=Math.min(100,h.hate+amount);h.against=against;
+ h.debts.push({year:yr,why,amount,against,gen:h.gen});
+}
+function vote9(first=false){
+ let c=council9,all=Object.values(c.clans),old=c.parties;
+ let parties=names9.map((name,i)=>({name,i,seats:0,houses:[],votes:[],leader:null,hate:0}));
+ for(let h of all){
+  if(!h.voters.length)continue;
+  let score=[0,0,0],raids=0,letters=0;
+  for(let id of h.voters){
+   let n=people[id];score[[2,0,2,1][n.trait]]++;
+   if(n.vote8){score[n.vote8.raid?0:1]+=4;n.vote8.raid?raids++:letters++}
+  }
+  if(h.side>=0)score[h.side]+=1;
+  if(h.hate>=45&&h.against!=null){score[h.against]-=4;score[h.against===0?1:0]+=2}
+  let side=best(score);
+  if(c.stage&&h.side>=0)side=h.side;
+  h.why=raids+letters?raids+' người muốn trả thù, '+letters+' người muốn hòa giải':'Dựa vào tính cách của '+h.voters.length+' người lớn';
+  if(h.side>=0&&side!==h.side)news9('Nhà '+h.name+' rời '+names9[h.side]+' để theo '+names9[side]+'.',h.voters,'Đổi phe');
+  h.side=side;
+  let f=parties[side];f.houses.push(h.id);f.votes.push(...h.voters);f.hate+=h.hate;f.seats+=h.voters.length+1
+ }
+ for(let f of parties){
+  if(!f.houses.length)continue;
+  f.hate=Math.round(f.hate/f.houses.length);f.seats+=c.boost[f.i];
+  let weight=id=>{let n=people[id];return n.stock/8+n.children.length*2+(n.vote8?5:0)+Object.keys(n.friends).length/3};
+  f.leader=f.votes.slice().sort((a,b)=>weight(b)-weight(a))[0];
+  if(old[f.i]?.leader==null)news9(f.houses.map(id=>c.clans[id].name).join(', ')+' lập phe '+f.name+', cử '+fullName(f.leader)+' đại diện.',[f.leader],'Lập phe')
+ }
+ c.parties=parties;
+ if(first||!parties[c.ruler]?.seats||(!c.stage&&yr>=c.peace&&(yr-c.year)%6===0)){
+  let prev=c.ruler;c.ruler=best(parties.map(f=>f.seats));let f=parties[c.ruler];
+  if(f.seats)news9(f.name+(prev===c.ruler?' giữ quyền':' nắm quyền')+' với '+f.seats+' phiếu. '+fullName(f.leader)+' đứng đầu hội đồng.',[f.leader],'Bầu cử')
+ }
+}
+function step9(e){
+ let c=council9;
+ if(e[0]==='edict'){
+  let [,act,n]=e;c.cool=yr+3;
+  if(act==='pact'){
+   for(let h of Object.values(c.clans))h.hate=Math.max(0,h.hate-50);
+   c.stage=0;c.heat=0;c.rebel=-1;c.peace=yr+10;c.front=[];
+   news9('Các nhà ký hiệp ước chia quyền trong 10 năm. Mỗi nhà giảm 50 oán hận.',[],'Giảng hòa')
+  }else if(act==='aid'){
+   for(let h of Object.values(c.clans)){h.hate=Math.max(0,h.hate-22);for(let i of h.ids)people[i].stock+=3}
+   news9('Kho lúa mở cửa. Mỗi người nhận 3 vật tư, mỗi nhà giảm 22 oán hận.',[],'Cứu trợ')
+  }else{
+   c.boost[n]=Math.min(12,c.boost[n]+8);for(let h of Object.values(c.clans))if(h.side!==n)wound9(h,12,n,'Hội đồng mua phiếu cho '+names9[n]);
+   news9('Bạn bảo trợ '+names9[n]+'. Các nhà khác phản đối đặc quyền.',[],'Bảo trợ')
+  }
+  vote9();return
+ }
+ advance8(e);
+ if(e[0]!=='year'){
+  let m=memories8.at(-1);if(!m)return;
+  for(let root of new Set(m.group.map(i=>people[i].line9))){
+   let h=c.clans[root];wound9(h,e[0]==='death'?20:16,c.ruler,'Hội đồng không bảo vệ được gia đình. '+m.story)
+  }
+  kin9();return
+ }
+ kin9();c.boost=c.boost.map(v=>Math.max(0,v-1));
+ for(let n of alive)if(ages(n)===18||n.born===yr){
+  let h=c.clans[n.line9],d=h.debts.at(-1);
+  if(d&&h.hate>0){n.inherit9=d.why;log3(n.name+' thừa hưởng chuyện cũ nhà '+h.name+'. '+d.why,[n.id],'politics')}
+ }
+ vote9();
+ let all=Object.values(c.clans).filter(h=>h.voters.length),r=c.parties[c.ruler];
+ for(let h of all){
+  if(yr<c.peace){h.hate=Math.max(0,h.hate-2);continue}
+  if(h.side===c.ruler){h.hate=Math.max(0,h.hate-2);continue}
+  let family=h.voters.map(i=>people[i]),vengeance=family.filter(n=>n.vote8?.raid).length,peace=family.filter(n=>n.vote8&&!n.vote8.raid).length;
+  let cost=Math.max(0,1+Math.min(3,vengeance)-Math.min(2,peace));
+  if((yr-c.year)%4===0){
+   for(let n of family)n.stock=Math.max(0,n.stock-2);
+   wound9(h,4+cost,c.ruler,r.name+' thu thêm 2 vật tư mỗi người lớn ngoài phe.');
+  }else{h.hate=Math.min(100,h.hate+cost);if(cost)h.against=c.ruler}
+ }
+ for(let f of c.parties)if(f.houses.length)f.hate=Math.round(f.houses.reduce((s,id)=>s+c.clans[id].hate,0)/f.houses.length);
+ let rank=f=>Math.round(.55*f.hate+.45*Math.max(0,...f.houses.map(id=>c.clans[id].hate)));
+ let challenger=c.parties.filter(f=>f.i!==c.ruler&&f.seats).sort((a,b)=>rank(b)-rank(a))[0];
+ if(!c.stage)c.rebel=challenger?.i??-1;
+ let u=c.parties[c.rebel];
+ if(!u?.seats||!r.seats||u===r){c.stage=0;c.front=[];c.heat=0;c.rebel=-1;return}
+ c.heat=rank(u);
+ let h=u.houses.map(id=>c.clans[id]).sort((a,b)=>b.hate-a.hate)[0];
+ c.cause=h.id;
+ if(yr<c.peace)return;
+ if(!c.stage){
+  let legacy=u.votes.some(i=>people[i].mem8?.some(m=>m.depth>0)||people[i].inherit9);
+  if(c.heat>=65&&legacy&&u.votes.length>=2){
+   c.stage=1;c.turn=yr;c.front=[];
+   news9('Nhà '+h.name+' tập hợp '+u.name+' chống '+r.name+'. '+(h.debts.at(-1)?.why||'Bất bình vì bị gạt khỏi hội đồng.'),[u.leader,r.leader],'Nổi loạn')
+  }
+  return
+ }
+ if(c.stage===1){
+  if(c.heat<50){c.stage=0;news9(u.name+' giải tán sau khi bất bình lắng xuống.',[u.leader],'Hạ nhiệt');return}
+  if(yr-c.turn>=3){c.stage=2;c.turn=yr;c.front=[people[u.leader].v];news9(u.name+' chiếm làng '+places[c.front[0]]+'. Nội chiến bắt đầu.',[u.leader,r.leader],'Nội chiến')}
+  return
+ }
+ let attack=u.votes.length+u.hate/7+c.boost[u.i]+((yr*13+worldSeed)%11),defense=r.votes.length+6+c.boost[r.i]+((yr*7+worldSeed)%13);
+ let winner=attack>=defense?u:r,loser=winner===u?r:u;
+ if(winner===u)c.front.push([0,1,2].find(x=>!c.front.includes(x)));else c.front.pop();
+ let victim=loser.votes.map(i=>people[i]).filter(n=>ages(n)<=60).sort((a,b)=>b.children.length-a.children.length)[0];
+ if(victim&&loser.votes.length>1){
+  victim.death=yr;alive=alive.filter(living);c.dead.push(victim.id);
+  let text=victim.name+' mất trong trận đánh với '+winner.name+'.';
+  let family=family7(victim.id);
+  for(let i of family)people[i].stock=Math.max(0,people[i].stock-5);
+  for(let root of new Set(family.map(i=>people[i].line9)))wound9(c.clans[root],30,winner.i,text);
+  news9(text+' Gia đình mất 5 vật tư mỗi người.',family,'Tử trận');
+ }
+ news9(winner.name+' thắng trận. Quân nổi dậy giữ '+c.front.length+'/3 làng.',[],'Giao tranh');
+ if(!c.front.length||c.front.length>=3||yr-c.turn>=5){
+  let win=c.front.length>=2?u:r;c.ruler=win.i;
+  news9(win.name+(win===u?' lật đổ hội đồng.':' dẹp được cuộc nổi loạn.')+' Đảo ngừng chiến 8 năm.',[],'Kết cục');
+  c.stage=0;c.front=[];c.peace=yr+8
+ }
+ kin9();vote9()
+}
+
+const prelude=[["year", {"1": ["war", -70, false], "2": ["unknown", 0, false]}], ["death", 6, "Cảng Đảo Vọng", 11, "1", "Hải Đăng"], ["year", {"1": ["war", -70, false], "2": ["unknown", 0, false]}], ["death", 4, "Cảng Đảo Vọng", 13, "1", "Hải Đăng"], ["flee", 2, "Cảng Đảo Vọng", 13, "1", "Hải Đăng"], ["year", {"1": ["war", -70, false], "2": ["unknown", 0, false]}], ["year", {"1": ["war", -70, false], "2": ["unknown", 0, false]}], ["death", 12, "Ruộng Đảo Vọng", 24, "1", "Hải Đăng"], ["death", 9, "Ruộng Đảo Vọng", 26, "1", "Hải Đăng"], ["death", 8, "Ruộng Đảo Vọng", 28, "1", "Hải Đăng"], ["year", {"1": ["war", -70, false], "2": ["unknown", 0, false]}], ["year", {"1": ["war", -70, false], "2": ["unknown", 0, false]}], ["year", {"1": ["war", -70, false], "2": ["unknown", 0, false]}], ["year", {"1": ["war", -70, false], "2": ["unknown", 0, false]}], ["year", {"1": ["war", -70, false], "2": ["unknown", 0, false]}], ["year", {"1": ["war", -70, false], "2": ["unknown", 0, false]}], ["year", {"1": ["war", -42, false], "2": ["unknown", 0, false]}], ["year", {"1": ["war", -82, false], "2": ["unknown", 0, false]}], ["year", {"1": ["war", -91, false], "2": ["unknown", 0, false]}], ["flee", 1, "Ruộng Đảo Vọng", 78, "1", "Hải Đăng"], ["year", {"1": ["war", -91, false], "2": ["unknown", 0, false]}], ["year", {"1": ["war", -72, false], "2": ["unknown", 0, false]}], ["year", {"1": ["war", -67, false], "2": ["unknown", 0, false]}], ["death", 0, "Thành Đảo Vọng", 100, "1", "Hải Đăng"], ["year", {"1": ["war", -62, false], "2": ["unknown", 0, false]}], ["death", 19, "Thành Đảo Vọng", 102, "1", "Hải Đăng"], ["death", 7, "Thành Đảo Vọng", 104, "1", "Hải Đăng"], ["year", {"1": ["war", -52, false], "2": ["unknown", 0, false]}], ["year", {"1": ["war", -64, false], "2": ["unknown", 0, false]}], ["year", {"1": ["war", -73, false], "2": ["unknown", 0, false]}]];
+let logbook=[],rice,gold,crises,sceneId;
+function initialize(scene){
+ sceneId=scene;logbook=[];rice=[12,7,17,10,14,8,16,13,9,6][scene];gold=[16,14,7,10,9,13,8,11,12,9][scene];crises=0;memories8=[];choices8=[];worldSeed=312;orders=[];reset3();while(yr<10)annual();start8=10;seed9();for(let e of prelude)step9(e);
+ if(scene){
+  let c=council9;
+  for(let h of Object.values(c.clans))if(h.side===scene%3)wound9(h,8+scene%5*3,c.ruler,'Tranh chấp việc chia lại đất sau hải chiến.');
+  c.boost[(scene+1)%3]=2+scene%4;vote9();
+  news9('Hội đồng phải xử lý tranh chấp đất canh tác sau chiến tranh.',[],'Đất đai')
+ }
+}
+function playable(m){
+ if(yr>=60)return false;
+ if(typeof m==='number')return [1,5,10].includes(m);
+ if(!Array.isArray(m)||m[0]!=='edict'||yr<council9.cool)return false;
+ let [,k,i]=m;return k==='aid'?rice>=8:k==='pact'?gold>=14:k==='back'&&gold>=6&&!!council9.parties[i]?.seats
+}
+function play(m){
+ if(!playable(m))return false;
+ let c=council9;
+ if(Array.isArray(m)){
+  if(m[1]==='aid')rice-=8;else gold-=m[1]==='pact'?14:6;step9(m)
+ }else{
+  for(let t=0;t<m&&yr<60;t++){
+   let prev=c.stage;
+   step9(['year',{'1':['contact',25,false],'2':['contact',10,false]}]);
+   if(c.stage){rice=Math.max(0,rice-2*c.stage);gold=Math.max(0,gold-2*c.stage);if(c.stage===2)crises++}
+   else {if(yr%4===0)rice+=2;if(yr%5===0)gold+=1;if(c.ruler===1&&yr%2===0)rice++;if(c.ruler===2&&yr%3===0)gold++}
+   if(sceneId>0&&(yr+sceneId)%7===0){
+    let ix=(yr+sceneId*3)%3;
+    if(ix===0){gold+=3;news9('Thương thuyền trở về, kho tăng 3 vàng.',[],'Giao thương')}
+    if(ix===1){rice=Math.max(0,rice-3);news9('Hạn hán khiến kho lúa hụt 3 phần.',[],'Mất mùa')}
+    if(ix===2){for(let h of Object.values(c.clans))h.hate=Math.max(0,h.hate-7);news9('Lễ hội chung giúp mỗi nhà giảm 7 oán hận.',[],'Lễ hội')}
+   }
+   if(prev!==c.stage)break
+  }
+ }
+ logbook.push(m);return true
+}
+
+const colors9=['#a83f2d','#21645a','#836025'];
+function panorama(){
+ let c=council9,night=c.stage===2,sunset=c.stage===1,random=rng(4791);
+ const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+ const at=(x,y,k,s)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+s+'</g>';
+ const path=(d,f)=>'<path d="'+d+'" fill="'+f+'"/>';
+ const oval=(x,y,a,b,c)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+c+'"/>';
+ const tree=()=>path('M-1 0v-17h3V0','#5a4325')+oval(0,-1,7,2,'#25493655')+path('M0 -35L-10 -13H-6L-12 -7Q0 -2 12 -7L6 -13H10Z','#175548')+path('M0 -35L-10 -13 0 -18 -6 -10 1 -13Z','#62a35b');
+ const house=(color,wide=1)=>at(0,0,wide,oval(0,1,25,6,'#123d3855')+path('M-17 0 V-19 L0 -33 17 -19V0Z','#f5d5a3')+path('M-17 -18H17V-10H-17Z','#bb8350')+path('M-24 -16Q-10 -21 0 -36Q10 -21 24 -16 Q0 -12 -24 -16Z',color)+path('M-25 -18Q-9 -21 0 -36L-10 -20Z','#ffdc88')+path('M-5 0V-11H5V0Z','#54362a')+path('M-14 -10h5v5h-5z M9 -10h5v5H9Z','#ffbc52'));
+ const isle=(i,x,y)=>{
+  let held=c.front.includes(i),color=colors9[held?c.rebel:c.ruler],pop=members(i).length;
+  let cliff=path('M-114 0L-95 18 -54 25 -21 37 42 31 88 24 113 3V-9L-111 -13Z','#9e673e')+path('M-104 0L-80 20 -64 22 -69 0M-44 12L-27 34 -11 34 -13 10M40 18L35 31 56 28 68 12','#c38b53');
+  let s=oval(0,11,128,33,'#94f5d766')+oval(0,10,120,32,'#ecd7a0')+cliff+oval(0,-7,114,31,'#b1bc50')+oval(0,-11,108,27,'#87a845')+oval(-18,-17,74,19,'#a4be59');
+  s+=path('M-109 -5Q-58 -15 0 0L40 21 28 22 0 4Q-63 -10 -111 0Z','#efd07f');
+  if(i===1)s+=path('M-75 -15L-38 -89 -23 -78 0 -113 38 -69 55 -20Z','#56746b')+path('M0 -113L-10 -67 6 -74 30 -51Z','#9fb898')+path('M-38 -89L-62 -31 -47 -42 -36 -68Z','#88a48c');
+  s+=seq(i===0?18:10,j=>at((j%2?1:-1)*(34+random()*55),-12-random()*10,.55+random()*.86,tree()));
+  s+=at(0,-9,1.32,house(color))+at(0,-33,1.02,house(color))+at(0,-51,.72,house(color))+path('M0 -72V-111H2V-72Z','#ffe6a4')+path('M2 -110Q14 -113 35 -105L28 -99 35 -94 2 -96Z',color);
+  s+=seq(Math.max(1,Math.min(6,Math.floor(pop/5))),j=>at((j%2?1:-1)*(34+Math.floor(j/2)*20),-3+Math.floor(j/2)*3,.6+random()*.23,house(j%2?'#b44b30':'#785339')));
+  s+=seq(4,j=>at(-81+j*54,10,.36+random()*.35,tree()));
+  if(i===2)s+=path('M-17 17L-10 17 9 44 2 44Z M-15 23h9v3h-9M-7 34h10v3H-7','#874c35');
+  if(false)s+=seq(5,j=>'<g class="smoke" style="animation-delay:-'+j*.53+'s">'+oval(-40+j*20,-28-j*7,10,12,'#473941a8')+'</g>')+path('M-49 -4Q-61 -16 -42 -33L-44 -19 -34 -24Q-28 -13 -36 -5Z','#ff7a32');
+  return at(x,y,1,s)
+ };
+ let sea=night?'#133d55':sunset?'#266770':'#167078';
+ return '<svg class="ocean" viewBox="0 0 900 250" role="img" aria-label="Three villages on Echo Island"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="'+(night?'#19233e':sunset?'#c46145':'#6dc3cb')+'"/><stop offset="1" stop-color="'+(night?'#e78059':'#ffe6a3')+'"/></linearGradient><linearGradient id="sea" x2="0" y2="1"><stop stop-color="'+(night?'#945c56':'#5fbaaf')+'"/><stop offset="1" stop-color="'+sea+'"/></linearGradient></defs><path fill="url(#sky)" d="M0 0H900V143H0Z"/>'+oval(675,49,34,34,'#fff1bb')+oval(675,49,50,50,'#fff2c638')+
+ seq(6,i=>at(30+i*164,17+random()*44,1,oval(0,0,49,5,'#fff6da70')+oval(-11,-5,23,8,'#fff6da65')))+
+ path('M0 52L32 35 137 98 270 48 357 95 475 51 590 99 727 74 749 84 861 24 900 47V148H0Z','#51798177')+path('M0 47L99 110 164 86 228 116 303 70 432 127 501 90 564 115 690 91 728 109 900 49V156H0Z','#315965a8')+'<path d="M0 117H900V250H0Z" fill="url(#sea)"/>'+
+ seq(138,i=>oval(random()*900,118+random()*130,random()*14,.8,'#ffe89a55'))+
+ seq(6,i=>at(183+i*24,25+random()*32,.6+random()*.4,path('M-12 -4Q-3 -5 0 0Q2 -6 12 -6Q3 -3 0 4Z','#1d474b')))+
+ isle(0,145,166)+isle(1,448,135)+isle(2,747,163)+
+ seq(3,i=>at(285+i*145,202+(i%2)*17,.8,'<g class="boat" style="animation-delay:-'+i+'s">'+oval(0,3,28,3,'#153c4b77')+path('M-25 -6H25L16 2H-14Z','#663829')+path('M0 -8V-42L-18 -9ZM3 -9V-35L19 -10Z','#fff1c6')+'</g>'))+
+ seq(3,i=>at(145+i*301,i===1?185:222,1,'<rect x="-60" y="-12" width="120" height="25" rx="12" fill="#0f333deb"/><text fill="#ffedbe" text-anchor="middle" font-size="14" font-weight="700" y="5">'+places[i]+' · '+members(i).length+'</text>'))+'</svg>'
+}
+function face(n){
+ let tone=['#f2b787','#c98662','#ffd398','#d79966'][n.id%4],cloak=colors9[council9.clans[n.line9]?.side]||'#254a51',hair=ages(n)>58?'#bab3a4':'#372f31';
+ return '<svg class="face" viewBox="0 0 90 90"><circle cx="45" cy="40" r="35" fill="#fce4a3"/><path d="M7 90 Q12 62 45 62 Q80 62 83 90" fill="'+cloak+'"/><path d="M31 66L45 90 59 66Z" fill="#ffedc0"/><path d="M45 82L55 66 63 69 47 90H37Z" fill="#ffffff77"/><circle cx="46" cy="17" r="13" fill="'+hair+'"/><rect x="20" y="13" width="50" height="52" rx="20" fill="'+hair+'"/><rect x="24" y="25" width="42" height="42" rx="18" fill="'+tone+'"/><path d="M20 41Q16 10 48 16Q74 16 69 42L55 28Q39 38 20 41Z" fill="'+hair+'"/><path d="M24 25Q43 12 67 25" stroke="'+cloak+'" stroke-width="5" fill="none"/><circle cx="45" cy="19" r="3" fill="#ffe494"/><g fill="#34292b"><circle cx="36" cy="46" r="2.4"/><circle cx="54" cy="46" r="2.4"/></g><path d="M39 56 Q45 '+(n.trait===3?62:57)+' 51 56" stroke="#8d4b40" stroke-width="2" fill="none"/></svg>'
+}
+
+
+const root31='https://they-remember-dao-vong.poppypos.chatgpt.site/',link31='https://xuanthanhit99.github.io/lumafern-support/choi/dao-vong.html',by31=id=>document.getElementById(id);
+let english31=new URLSearchParams(location.search).get('lang')==='en'||(!location.search.includes('lang=')&&!navigator.language.startsWith('vi')),chosen31=-1;
+const word31=(v,e)=>english31?e:v;
+function toggle31(){english31=!english31;render31()}
+function choose31(i){chosen31=i;render31();by31('heading').focus({preventScroll:true});if(by31('panel').getBoundingClientRect().top<0)by31('panel').scrollIntoView()}
+function render31(){
+ const l=word31;document.documentElement.lang=l('vi','en');
+ by31('lang').textContent=l('English','Tiếng Việt');by31('title').textContent=l('Một quyết định, 30 năm','One decree, 30 years');
+ by31('goal').textContent=l('Giữ ba làng hòa thuận đến năm 60 với ít nhất 100 dân và 15 lúa. Bạn chỉ được ra lệnh một lần.','Keep three villages united by year 60 with at least 100 residents and 15 rice. You get just one decision.');
+ by31('studio').textContent=l('← Game của Dấu Việt Studio','← Dấu Việt Studio games');by31('share').textContent=l('Thách bạn bè','Challenge a friend');by31('out').textContent='';
+ initialize(0);
+ const labels=[l('Chia lúa','Share rice'),l('Giữ kho','Keep the reserves'),l('Chia quyền','Share power')];
+ const details=[l('Dùng 8 lúa giúp mọi gia đình bớt lo.','Spend 8 rice to ease every family’s worries.'),l('Không chi gì. Để hội đồng tự quyết trong 30 năm.','Spend nothing. Let the council govern for 30 years.'),l('Dùng 14 vàng đổi lấy 10 năm hòa thuận.','Spend 14 gold to secure 10 calm years.')];
+ let body='';
+ if(chosen31<0){
+ body='<h2 tabindex="-1" id="heading">'+l('Năm 30 · 52 dân','Year 30 · 52 residents')+'</h2><p>🌾 12 '+l('lúa','rice')+'　◆ 16 '+l('vàng','gold')+'</p>'+labels.map((v,i)=>'<button class="order" onclick="choose31('+i+')">'+v+'<span>'+details[i]+'</span></button>').join('')
+ }else{
+ if(chosen31!==1)play(['edict',chosen31===0?'aid':'pact',0]);
+ let snapshots='';while(yr<60){
+ play(1);
+ if(yr%10===0)snapshots+='<div><b>'+l('Năm ','Year ')+yr+'</b><span>'+alive.length+l(' dân',' people')+'</span><span>🌾 '+rice+l(' lúa',' rice')+'</span>'+[l('Hòa thuận','Calm'),l('Bất đồng','Uneasy'),l('Chia rẽ','Divided')][council9.stage]+'</div>'
+ }
+ const won=!council9.stage&&alive.length>=100&&rice>=15;
+ const result=[l('Chia lúa giúp các gia đình ngay lúc đó. Khi bất đồng kéo dài, kho lúa không kịp đầy trở lại.','Sharing rice helped at first. Disputes kept draining the stores before they could refill.'),l('Hội đồng đã hòa thuận trở lại, nhưng kho vẫn thiếu ','The council reunited, but the villages fell short by ')+(15-rice)+l(' lúa.',' rice.'),l('Mười năm đồng thuận giúp kho lúa tăng từ 12 lên 18. Đến năm 60, ba làng vẫn hòa thuận.','A calm decade took your rice from 12 to 18. The villages stayed united through year 60.')];
+ body='<h2 tabindex="-1" id="heading">'+labels[chosen31]+' · '+(won?l('Bạn thắng','You won'):l('Chưa đạt','Not quite'))+'</h2><div class="timeline">'+snapshots+'</div><p id="result">'+result[chosen31]+'</p><div class="line"><a class="goto" href="'+root31+l('#duel=0-311111111','island-council')+'">'+l('Chơi cả ván · Vượt 295 điểm →','Play Island Council →')+'</a><button onclick="choose31(-1)">'+l('Thử cách khác','Try another choice')+'</button></div><p>'+l('Muốn góp ý? Mở ván đầy đủ rồi chọn “Góp ý và chia sẻ”.','To give feedback, open Island Council and choose “Give feedback”.')+'</p>'
+ }
+ let art=panorama();if(!english31)art=art.replace('Forest ·','Rừng ·').replace('Hill ·','Đồi ·').replace('Harbor ·','Bến ·').replace('Three villages on Echo Island','Ba làng trên Đảo Vọng');
+ by31('art').innerHTML=art;by31('panel').innerHTML=body
+}
+async function share31(){
+ const text=word31('Một quyết định, 30 năm. Bạn có giữ được 100 dân và 15 lúa trên Đảo Vọng?','One decree, 30 years. Can you keep 100 residents and 15 rice on Echo Island?'),url=link31+'?lang='+word31('vi','en');
+ try{if(navigator.share){await navigator.share({title:'They Remember',text,url});return}
+ await navigator.clipboard.writeText(text+' '+url);by31('out').textContent=word31('Đã sao chép lời thách đấu.','Challenge copied.')}
+ catch(e){if(e.name==='AbortError')return;by31('out').innerHTML='<textarea readonly id="shareline" aria-label="Challenge"></textarea>';by31('shareline').value=text+' '+url;by31('shareline').select()}
+}
+render31()
+</script></html>
